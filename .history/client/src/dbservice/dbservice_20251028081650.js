@@ -1,0 +1,1 @@
+import{ins} firebase from 'firebase/app';

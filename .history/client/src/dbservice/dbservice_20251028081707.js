@@ -1,0 +1,1 @@
+import{initli} firebase from 'firebase/app';

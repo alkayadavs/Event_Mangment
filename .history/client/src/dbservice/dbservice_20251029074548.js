@@ -1,0 +1,15 @@
+import { initializeApp } from "firebase/app";
+
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCx41omlS0sfjhhWWCFjWh5_Rm9QhLN5jE",
+  authDomain: "eventmg-98217.firebaseapp.com",
+  projectId: "eventmg-98217",
+  storageBucket: "eventmg-98217.firebasestorage.app",
+  messagingSenderId: "386566564099",
+  appId: "1:386566564099:web:a863e4d1e9cd681d5d2136",
+  measurementId: "G-F6KMB053GF",
+  data
+};
+export const app = initializeApp(firebaseConfig);
+

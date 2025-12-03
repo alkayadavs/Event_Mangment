@@ -1,0 +1,84 @@
+import { useState } from "react";
+import { useNavigate } from "react-router-dom"; // for navigation
+import { signUpUser } from "../../dbservice/firebaseService";
+import NavbarH from "../navbar/NavbarH";
+import Button from "../navbar/button/Button";
+
+export default function Signup() {
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [loading, setLoading] = useState(false);
+  const navigate = useNavigate();
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (loading) return; // prevent multiple submits
+    setLoading(true);
+    try {
+      await signUpUser(name, email, password);
+      alert("User registered successfully!");
+      // Clear inputs
+      setName("");
+      setEmail("");
+      setPassword("");
+      // Navigate back to login page
+      navigate("/login");
+    } catch (error) {
+      alert("Error signing up: " + error.message);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <>
+      <div className="bg-gradient-to-r from-blue-500 to-purple-500 min-h-screen flex flex-col">
+        <NavbarH />
+        <main className="flex flex-1 flex-col items-center justify-center">
+          <div className="bg-white rounded-2xl shadow-xl p-8 w-full max-w-md">
+            <h2 className="text-3xl font-bold text-purple-600 mb-6 text-center">
+              Create your Eventify account
+            </h2>
+            <form onSubmit={handleSubmit} className="space-y-6">
+              <div>
+                <label className="block text-gray-700 font-semibold mb-2">Name</label>
+                <input
+                  type="text"
+                  className="w-full px-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:border-purple-500"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  required
+                  disabled={loading}
+                />
+              </div>
+              <div>
+                <label className="block text-gray-700 font-semibold mb-2">Email Address</label>
+                <input
+                  type="email"
+                  className="w-full px-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:border-purple-500"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  required
+                  disabled={loading}
+                />
+              </div>
+              <div>
+                <label className="block text-gray-700 font-semibold mb-2">Password</label>
+                <input
+                  type="password"
+                  className="w-full px-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:border-purple-500"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  required
+                  disabled={loading}
+                />
+              </div>
+              <Button
+                type="submit"
+                disabled={loading}
+                className={`w-full py-3 rounded-full font-bold text-lg shadow-lg transition ${
+                  loading ? "bg-gray-400 cursor-not-allowed" : "bg-purple-600 hover:bg-purple-700 text-white"
+                }`}
+              >
+
